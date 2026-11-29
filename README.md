@@ -1,83 +1,78 @@
+# E-Mail Guesser
 
-# Email Guesser Tool - How to Use
+E-Mail Guesser generates possible e-mail addresses from a first name, a surname and a domain. It comes in three versions: a Python script, a POSIX shell script and a standalone HTML page. The shell and HTML versions need no dependencies beyond standard system tools or a web browser.
 
-This tool helps you generate possible email combinations based on a given first name, surname, and domain. You can choose to display the results in the console or save them to a file.
+---
 
-## Step-by-Step Guide
+## Files
 
-### 1. Download and Install Python
+- `emailguesser.py`: Python version for the terminal.
+- `emailguesser.sh`: POSIX shell version for Linux and macOS.
+- `emailguesser.html`: browser version that runs entirely on your machine.
+- `LICENSE`: GPL-3.0.
 
-If you don't have Python installed on your computer, you need to download and install it first.
+---
 
-1. Go to the [Python website](https://www.python.org/downloads/).
-2. Download the latest version of Python.
-3. Run the installer and follow the instructions to install Python on your computer.
+## Requirements
 
-### 2. Download the Email Guesser Script
+- **Python version:** Python 3.
+- **Shell version:** a POSIX shell (`sh`, `bash`, `zsh` and similar) plus the standard utilities `sed`, `grep`, `cut`, `tr`, `sort`, `paste`, `wc` and `date`. These ship with Linux and macOS. `xdg-open` is used on Linux to open saved files if it is installed.
+- **HTML version:** any modern browser with JavaScript enabled.
 
-1. Download the emailGuesser.py script file to your computer.
-2. Save it in a folder where you can easily find it.
+---
 
-### 3. Run the Script
+## Input
 
-1. Open a terminal or command prompt:
-   - On Windows: Press `Win + R`, type `cmd`, and press Enter.
-   - On macOS: Open `Terminal` from the Applications folder.
-   - On Linux: Open your preferred terminal application.
+The Python and shell versions accept the same input in three ways:
 
-2. Navigate to the folder where you saved the emailGuesser.py script. You can use the `cd` command to change directories. For example:
-   ```sh
-   cd path\to\your\folder
-   ```
+- **Comma-separated:** `John, Doe, example.com`
+- **Space-separated:** `John Doe example.com`
+- **One value per prompt:** press Enter without typing anything, then enter the first name, surname and domain on separate lines.
 
-3. Run the script by typing the following command and pressing Enter:
-   ```sh
-   python emailGuesser.py
-   ```
+The domain may include a leading `@`, which is removed automatically. The HTML version uses three separate fields instead.
 
-### 4. Enter the Required Information
+---
 
-The script will prompt you to enter the following information:
+## Output
 
-1. **First Name**: Enter the first name of the person.
-2. **Surname**: Enter the surname of the person.
-3. **Domain**: Enter the domain without the `@` symbol (e.g., `example.com`).
+The Python and shell versions ask you to choose `C` to print the results to the console or `F` to save them to a file. Saved files are named `emails_HH-MM_DD_MM_YY.txt`, for example `emails_14-30_10_01_25.txt`. On macOS the shell version opens the file automatically, and on Linux it uses `xdg-open` where available.
 
-You can enter the information in two ways:
-- **Comma-separated**: Enter the first name, surname, and domain separated by commas (e.g., `John, Doe, example.com`).
-- **Space-separated**: Enter the first name, surname, and domain separated by spaces (e.g., `John Doe example.com`).
+The HTML version has **Generate**, **Copy** and **Download** buttons. Downloads use the same file naming scheme. The Copy button relies on the browser clipboard API, which some browsers restrict for local files. If it fails, select the results and copy them manually.
 
-### 5. Choose the Output Option
+---
 
-The script will ask you how you want to see the results:
+## Usage
 
-- **Console Output**: Type `C` and press Enter to display the results in the console.
-- **File Output**: Type `F` and press Enter to save the results to a file.
+### Python
 
-### 6. View the Results
+```
+python emailguesser.py
+```
 
-- If you chose **Console Output**, the email combinations will be displayed in the console.
-- If you chose **File Output**, the email combinations will be saved to a file named `emails_HH-MM_DD_MM_YY.txt` (e.g., `emails_14-30_10_01_25.txt`). The file will be automatically opened in your default text editor.
+### Shell
 
-### Example
+```
+chmod +x emailguesser.sh
+./emailguesser.sh
+```
 
-Here's an example of how to use the script:
+You can also run it without changing permissions with `sh emailguesser.sh`.
 
-1. Run the script:
-   ```sh
-   python emailGuesser.py
-   ```
+### HTML
 
-2. Enter the information:
-   ```
-   Enter the first name, surname, and domain (comma-separated or space-separated) or press Enter to input separately: 
-      John, Doe, example.com
-   ```
+Open `emailguesser.html` in your browser. No server or installation is needed. Enter the details and click **Generate**.
 
-3. Choose the output option:
-   ```
-   Do you want to display the results in the console or save to a file? (C/F): C
-   ```
+---
 
-4. View the results in the console.
+## Example
+
+```
+$ python emailguesser.py
+Enter the first name, surname, and domain (comma-separated or space-separated) or press Enter to input separately:
+John, Doe, example.com
+Do you want to display the results in the console or save to a file? (C/F): C
+```
+
+The results are common variations of the name at the domain, such as `John.Doe@example.com`, `J.Doe@example.com` and `JDoe@example.com`.
+
 ---

@@ -31,6 +31,16 @@ get_input() {
 }
 
 generate_combinations() {
+    # Normalise inputs: trim whitespace, lowercase, strip leading @ from domain
+    name=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed 's/^ *//;s/ *$//')
+    surname=$(printf '%s' "$surname" | tr '[:upper:]' '[:lower:]' | sed 's/^ *//;s/ *$//')
+    domain=$(printf '%s' "$domain" | sed 's/^ *//;s/ *$//;s/^@//' | tr '[:upper:]' '[:lower:]')
+
+    if [ -z "$name" ] || [ -z "$surname" ]; then
+        echo "Error: both name and surname are required." >&2
+        return 1
+    fi
+
     combinations=''
 
     add_combination() {
@@ -45,8 +55,9 @@ generate_combinations() {
     add_combination "${surname}@${domain}"
     add_combination "$(printf '%.3s' "$surname")@${domain}"
 
-    for separator in '' '.' '-'; do
+    for separator in '' '.' '-' '_'; do
         add_combination "${name}${separator}${surname}@${domain}"
+        add_combination "${name}${separator}$(printf '%.1s' "$surname")@${domain}"
         add_combination "$(printf '%.1s' "$name")${separator}${surname}@${domain}"
 
         i=1
@@ -62,6 +73,7 @@ generate_combinations() {
         done
 
         add_combination "${surname}${separator}${name}@${domain}"
+        add_combination "${surname}${separator}$(printf '%.1s' "$name")@${domain}"
         add_combination "$(printf '%.1s' "$surname")${separator}${name}@${domain}"
 
         i=1

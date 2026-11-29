@@ -6,34 +6,42 @@ def generate_email_combinations(name, surname, domain):
     """
     Generate a list of possible email combinations based on the given name, surname, and domain.
     """
+    name = name.strip().lower()
+    surname = surname.strip().lower()
+    domain = domain.strip().lstrip("@").lower()
+
+    if not name or not surname:
+        raise ValueError("Both name and surname are required.")
+
     combinations = set()
-    
+
     # Add basic combinations
     combinations.add(f"{name}@{domain}")
     combinations.add(f"{name[:3]}@{domain}")
     combinations.add(f"{surname}@{domain}")
     combinations.add(f"{surname[:3]}@{domain}")
-    
-    for sep in ["", ".", "-"]:
+
+    for sep in ["", ".", "-", "_"]:
         # Name first combinations
         combinations.add(f"{name}{sep}{surname}@{domain}")
+        combinations.add(f"{name}{sep}{surname[0]}@{domain}")
         combinations.add(f"{name[0]}{sep}{surname}@{domain}")
         for i in range(1, 4):
             combinations.add(f"{name[0]}{sep}{surname[:i]}@{domain}")
         for i in range(1, 3):
             combinations.add(f"{name[:i]}{sep}{surname[0]}@{domain}")
-        
+
         # Surname first combinations
         combinations.add(f"{surname}{sep}{name}@{domain}")
+        combinations.add(f"{surname}{sep}{name[0]}@{domain}")
         combinations.add(f"{surname[0]}{sep}{name}@{domain}")
         for i in range(1, 4):
             combinations.add(f"{surname[0]}{sep}{name[:i]}@{domain}")
         for i in range(1, 3):
             combinations.add(f"{surname[:i]}{sep}{name[0]}@{domain}")
-    
-    unique_combinations = sorted(combinations)
-    
-    return unique_combinations
+
+    return sorted(combinations)
+
 
 def display_combinations(combinations):
     """

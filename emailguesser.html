@@ -69,43 +69,50 @@
         const results = document.getElementById("results");
 
         function generate(name, surname, domain) {
-            name = name.trim();
-            surname = surname.trim();
-            domain = domain.trim().replace(/^@/, "");
+    name = name.trim().toLowerCase();
+    surname = surname.trim().toLowerCase();
+    domain = domain.trim().replace(/^@/, "").toLowerCase();
 
-            const combinations = new Set();
+    if (!name || !surname) {
+        throw new Error("Both name and surname are required.");
+    }
 
-            combinations.add(`${name}@${domain}`);
-            combinations.add(`${name.slice(0, 3)}@${domain}`);
-            combinations.add(`${surname}@${domain}`);
-            combinations.add(`${surname.slice(0, 3)}@${domain}`);
+    const combinations = new Set();
 
-            for (const separator of ["", ".", "-"]) {
-                combinations.add(`${name}${separator}${surname}@${domain}`);
-                combinations.add(`${name[0]}${separator}${surname}@${domain}`);
+    combinations.add(`${name}@${domain}`);
+    combinations.add(`${name.slice(0, 3)}@${domain}`);
+    combinations.add(`${surname}@${domain}`);
+    combinations.add(`${surname.slice(0, 3)}@${domain}`);
 
-                for (let i = 1; i < 4; i++) {
-                    combinations.add(`${name[0]}${separator}${surname.slice(0, i)}@${domain}`);
-                }
+    for (const separator of ["", ".", "-", "_"]) {
+        combinations.add(`${name}${separator}${surname}@${domain}`);
+        combinations.add(`${name}${separator}${surname[0]}@${domain}`);
+        combinations.add(`${name[0]}${separator}${surname}@${domain}`);
 
-                for (let i = 1; i < 3; i++) {
-                    combinations.add(`${name.slice(0, i)}${separator}${surname[0]}@${domain}`);
-                }
-
-                combinations.add(`${surname}${separator}${name}@${domain}`);
-                combinations.add(`${surname[0]}${separator}${name}@${domain}`);
-
-                for (let i = 1; i < 4; i++) {
-                    combinations.add(`${surname[0]}${separator}${name.slice(0, i)}@${domain}`);
-                }
-
-                for (let i = 1; i < 3; i++) {
-                    combinations.add(`${surname.slice(0, i)}${separator}${name[0]}@${domain}`);
-                }
-            }
-
-            return [...combinations].sort();
+        for (let i = 1; i < 4; i++) {
+            combinations.add(`${name[0]}${separator}${surname.slice(0, i)}@${domain}`);
         }
+
+        for (let i = 1; i < 3; i++) {
+            combinations.add(`${name.slice(0, i)}${separator}${surname[0]}@${domain}`);
+        }
+
+        combinations.add(`${surname}${separator}${name}@${domain}`);
+        combinations.add(`${surname}${separator}${name[0]}@${domain}`);
+        combinations.add(`${surname[0]}${separator}${name}@${domain}`);
+
+        for (let i = 1; i < 4; i++) {
+            combinations.add(`${surname[0]}${separator}${name.slice(0, i)}@${domain}`);
+        }
+
+        for (let i = 1; i < 3; i++) {
+            combinations.add(`${surname.slice(0, i)}${separator}${name[0]}@${domain}`);
+        }
+    }
+
+    return [...combinations].sort();
+}
+
 
         document.getElementById("generate").addEventListener("click", () => {
             const name = document.getElementById("name").value;
